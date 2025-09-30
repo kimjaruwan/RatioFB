@@ -1,0 +1,197 @@
+﻿
+@{
+    ViewBag.Title = "Ratio Fabric";
+    Layout = "~/Views/Shared/_LayoutRatioDocument.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f5fdf9; /* เขียวอ่อนมาก */
+    }
+
+    .card-header {
+        background-color: #1b4d3e; /* เขียวเข้ม */
+        color: #fff;
+    }
+
+    .btn-custom {
+        background-color: #1b4d3e;
+        color: #fff;
+    }
+
+        .btn-custom:hover {
+            background-color: #145c3d;
+            color: #fff;
+        }
+
+    .status-open {
+        color: #198754; /* เขียว success */
+        font-weight: bold;
+    }
+
+    .status-close {
+        color: #dc3545; /* แดง danger */
+        font-weight: bold;
+    }
+
+    /* ================= Ratio Fabric DataTable Custom ================= */
+
+    /* ฟอนต์เล็กลงทั้งตาราง */
+    #ratioTable {
+        font-size: 0.75rem; /* ขนาดตัวอักษรเล็ก */
+    }
+
+        /* ลดความสูงของแต่ละแถวใน tbody + ลด padding */
+        #ratioTable tbody tr {
+            height: auto; /* ปล่อยให้ auto แต่บังคับ padding */
+        }
+
+        #ratioTable tbody td {
+            padding: 2px 6px; /* ลด padding cell ให้น้อยลง */
+            vertical-align: middle; /* ให้ข้อความอยู่กึ่งกลาง */
+        }
+
+    /* ========== ส่วนของ Show entries และ Search box ========== */
+    .dataTables_length label,
+    .dataTables_filter label {
+        font-size: 0.75rem;
+    }
+
+    .dataTables_length select,
+    .dataTables_filter input {
+        font-size: 0.75rem;
+        padding: 1px 4px; /* เล็กลง */
+        height: auto;
+    }
+
+    /* ========== ส่วนของ Pagination (ปุ่ม Previous / Next) ========== */
+    /* ===== DataTable Pagination (Bootstrap 5) - Green & Compact ===== */
+    .dataTables_wrapper .dataTables_paginate .pagination {
+        margin: 0; /* ลดช่องว่างรอบๆ pagination */
+    }
+
+        .dataTables_wrapper .dataTables_paginate .pagination .page-link {
+            font-size: 0.8rem; /* ตัวอักษรเล็กลง */
+            padding: 5px 12px; /* ปุ่มเตี้ยและแคบลง */
+            border-radius: 4px;
+            margin: 0 2px; /* ระยะห่างระหว่างปุ่ม */
+            min-width: 36px; /* ความกว้างขั้นต่ำของปุ่ม */
+            background-color: #e9f7f2 !important; /* เขียวอ่อน */
+            color: #145c3d !important; /* เขียวเข้ม */
+            border: 1px solid #c6e3d7 !important; /* เส้นขอบเขียวอ่อน */
+            line-height: 1.1; /* ให้ปุ่มเตี้ยลงอีกนิด */
+        }
+
+        /* ปุ่มหน้า “ปัจจุบัน” */
+        .dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link {
+            background-color: #1b4d3e !important; /* เขียวเข้ม */
+            border-color: #1b4d3e !important;
+            color: #fff !important;
+        }
+
+        /* Hover */
+        .dataTables_wrapper .dataTables_paginate .pagination .page-link:hover {
+            background-color: #145c3d !important; /* เขียวเข้มกว่า */
+            border-color: #145c3d !important;
+            color: #fff !important;
+        }
+
+        /* Disabled (เช่น Previous ตอนอยู่หน้าแรก) */
+        .dataTables_wrapper .dataTables_paginate .pagination .page-item.disabled .page-link {
+            background-color: #e9f7f2 !important;
+            border-color: #c6e3d7 !important;
+            color: #96b5a8 !important; /* เขียวหม่น */
+            opacity: .7;
+        }
+
+
+    /* ========== ส่วนข้อความ Showing 1 to X of X entries ========== */
+    .dataTables_info {
+        font-size: 0.8rem; /* เล็กลง */
+    }
+
+
+</style>
+
+
+<div class="w-100 px-3">
+
+  
+    <div class="container-fluid py-2" ng-init="GetLoadPage('')">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-3" style="border-color:#1b4d3e !important;">
+            <h4 class="fw-bold mb-0" style="color:#1b4d3e;">Ratio Fabric</h4>
+            <button class="btn btn-custom btn-sm" ng-click="newDoc()">➕ New</button>
+        </div>
+
+
+        <!-- Search Ratio (Compact) -->
+        <div class="p-3 bg-white rounded shadow-sm mb-3 border-start border-4" style="border-color:#1b4d3e !important;">
+            <form class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text fw-bold">Create Date</span>
+                        <input type="date" class="form-control text-end" ng-model="search.fromDate">
+                        <span class="input-group-text">to</span>
+                        <input type="date" class="form-control text-end" ng-model="search.toDate">
+                    </div>
+                </div>
+
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-sm btn-custom w-100" ng-click="searchDoc()">🔍 Search</button>
+                </div>
+            </form>
+        </div>
+
+
+
+        <!-- Result Table with DataTable -->
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Document</span>
+             
+            </div>
+            <div class="card-body p-2">
+                <table id="ratioTable" class="table table-bordered table-striped align-middle" style="width:100%">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Doc No.</th>
+                            <th>Planning No.</th>
+                            <th>Order No.</th>
+                            <th>Style</th>
+                            <th>Season</th>
+                            <th>Create Date</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="row in ratioList">
+                            <td>{{row.DocNo}}</td>
+                            <td>{{row.PlanningNo}}</td>
+                            <td>{{row.OrderNo}}</td>
+                            <td>{{row.Style}}</td>
+                            <td>{{row.Season}}</td>
+                            <td>{{row.CreateDate | date:'dd/MM/yyyy'}}</td>
+                            <td>
+                                <span ng-class="row.Status == 'Open' ? 'status-open' : 'status-close'">
+                                    {{row.Status}}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-warning me-1" ng-click="editDoc(row.DocNo)">Edit</button>
+                                <button class="btn btn-sm btn-outline-secondary" ng-click="printDoc(row.DocNo)">Print</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+

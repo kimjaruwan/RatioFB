@@ -1,0 +1,475 @@
+﻿@{
+    ViewBag.Title = "_LoginLayoutNew";
+    Layout = "~/Views/Shared/_LayoutMainLeadtime.cshtml";
+}
+
+@model int
+
+@*ng-init="GetPlanningRequestList(@Model)"*@
+
+<style>
+    /*  body {
+        background-color: #f5fdf7;
+    }
+
+    .card-header {
+        background-color: #1e5631;
+        color: white;
+        font-weight: 500;
+    }*/
+
+    .badge-green {
+        background-color: #a3d9a5;
+        color: #1e5631;
+    }
+
+    .btn-ymt {
+        background-color: #1e5631;
+        color: white;
+    }
+
+        .btn-ymt:hover {
+            background-color: #144026;
+            color: white;
+        }
+</style>
+
+
+
+<div ng-init="LoadSupplierLeadTimeList(@Model)">
+
+
+
+
+    @*POP UP*@
+    <div class="modal fade" id="missingSupplierModal" tabindex="-1" aria-labelledby="missingSupplierModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger bg-opacity-25">
+                    <h5 class="modal-title text-danger" id="missingSupplierModalLabel">🔍 รายการที่ไม่มี Supplier</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered table-striped table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>PlanningNo</th>
+                                <th>OrderNo</th>
+                                <th>MatrClass</th>
+                                <th>MatrCode</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in missingSupplierList">
+
+                                <td>{{$index + 1}}</td>
+                                <td>{{item.PlanningNo}}</td>
+                                <td>{{item.OrderNo}}</td>
+                                <td>{{item.MatrClass}}</td>
+                                <td>{{item.MatrCode}}</td>
+                            </tr>
+                            <tr ng-if="missingSupplierList.length === 0">
+                                <td colspan="6" class="text-center text-muted">- ไม่พบข้อมูล -</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="RatioModal" tabindex="-1" aria-labelledby="RatioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header bg-light border-bottom border-primary-subtle text-primary">
+                    <h5 class="modal-title">📦 {{material.OrderNo}} </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body">
+                    <form name="materialForm" ng-submit="saveMaterial()" novalidate>
+                        <div class="row g-2">
+                            <div class="col-md-3">
+                                <label class="form-label">Planning No</label>
+                                <input type="text" class="form-control" ng-model="material.PlanningNo" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Order No</label>
+                                <input type="text" class="form-control" ng-model="material.OrderNo" disabled />
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <label class="form-label">Matr Class</label>
+                                <input type="text" class="form-control" ng-model="material.MatrClass" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Matr Code</label>
+                                <input type="text" class="form-control" ng-model="material.MatrCode" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Color</label>
+                                <input type="text" class="form-control" ng-model="material.Color" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Size</label>
+                                <input type="text" class="form-control" ng-model="material.Size" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Qty Unit</label>
+                                <input type="text" class="form-control" ng-model="material.Unit" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Req Qty</label>
+                                <input type="number" class="form-control" ng-model="material.ReqQty" step="0.0001" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Ratio Qty</label>
+                                <input type="number" class="form-control" ng-model="material.RatioQty" step="0.0001" />
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-3">
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    @*POP UP*@
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- ปุ่ม Back -->
+        <button class="btn btn-outline-secondary" ng-click="goBackToPOMain(@Model)">
+            ← Back to PO Main
+        </button>
+
+        <!-- ปุ่ม View Country -->
+        <button class="btn btn-success" ng-click="openCountryTableModal()">
+            🌍 View Country Transit Days
+        </button>
+    </div>
+
+
+
+    <!-- Modal -->
+    <!-- 🔧 Modal: Add Lead Time -->
+    <div class="modal fade" id="modalAddLeadTime" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow">
+
+                <!-- Header -->
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">➕ Add Lead Time</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body px-4 py-3 bg-light">
+
+                    <!-- 📝 Section: ฟอร์ม LeadTime -->
+                    <form class="row g-3 bg-white p-3 border rounded shadow-sm">
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Country</label>
+                            <input list="countryList" class="form-control" ng-model="leadTime.CountryName"
+                                   ng-change="onCountrySelected()" placeholder="พิมพ์ชื่อประเทศ...">
+
+                            <datalist id="countryList">
+                                <option ng-repeat="c in masterCountryListCombo" value="{{c.CountryName}}">
+                            </datalist>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Transit Days</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.TransitDays" readonly>
+                        </div>
+
+                        <!-- กลุ่ม Supplier -->
+                        <!-- Supplier Name -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Name</label>
+                            <input list="supplierNameList" class="form-control"
+                                   ng-model="leadTime.SupplierName"
+                                   ng-change="onSupplierNameChange()">
+                            <datalist id="supplierNameList">
+                                <option ng-repeat="item in uniqueSupplierNames" value="{{item.SupplierName}}"></option>
+                            </datalist>
+                        </div>
+
+                        <!-- Supplier Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Code</label>
+                            <input list="supplierCodeList" class="form-control"
+                                   ng-model="leadTime.SupplierCode"
+                                   ng-change="onSupplierCodeChange()">
+                            <datalist id="supplierCodeList">
+                                <option ng-repeat="item in uniqueSupplierCodes" value="{{item.SupplierCode}}"></option>
+                            </datalist>
+                        </div>
+
+                        <!-- กลุ่ม Material -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrClass</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrClass" readonly>
+                        </div>
+                        <!-- MatrCode -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrCode</label>
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="leadTime.MatrCode"
+                                   ng-change="onMatrCodeChange()"
+                                   list="matrCodeList"
+                                   placeholder="พิมพ์หรือเลือก MatrCode">
+                            <datalist id="matrCodeList">
+                                <option ng-repeat="m in filteredMatrCodes()" value="{{m.MatrCode}}">
+                                    {{m.MatrCode}}
+                                </option>
+                            </datalist>
+                        </div>
+
+                        <!-- กลุ่ม Season และ LeadTime -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Season</label>
+                            <input type="text" class="form-control" ng-model="leadTime.Season" placeholder="เช่น SS26">
+                        </div>
+                        <!-- กลุ่ม LeadTime -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">LT Fabric (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.LT_FabricDays">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Clearance (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.ClearanceDays">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">LT Ratio (วัน)</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.RatioDays" readonly>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer bg-white">
+                    <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success px-4" ng-click="saveLeadTime(@Model)">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 🔧 Modal: Update Lead Time -->
+    <div class="modal fade" id="modalUpdateLeadTime" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow">
+
+                <!-- Header -->
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">✏️ Update Lead Time</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body px-4 py-3 bg-light">
+                    <form class="row g-3 bg-white p-3 border rounded shadow-sm">
+
+                        <!-- Country -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Country</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.CountryName" readonly>
+                        </div>
+
+                        <!-- Transit Days -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Transit Days</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.TransitDays" readonly>
+                        </div>
+
+                        <!-- Supplier Name -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Name</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.SupplierName" readonly>
+                        </div>
+
+                        <!-- Supplier Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Code</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.SupplierCode" readonly>
+                        </div>
+
+                        <!-- Matr Class -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrClass</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrClass" readonly>
+                        </div>
+
+                        <!-- Matr Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrCode</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrCode" readonly>
+                        </div>
+
+                        <!-- Season -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Season</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.Season" readonly>
+                        </div>
+
+                        <!-- LT Fabric Days (Editable) -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">LT Fabric (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.LT_FabricDays" style="background-color: #fff3cd;">
+                        </div>
+
+                        <!-- Clearance Days -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold">Clearance (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.ClearanceDays">
+                        </div>
+
+                        <!-- Ratio Days -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold">LT Ratio (วัน)</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.RatioDays" readonly>
+                        </div>
+                    </form>
+                </div>
+                <!-- Footer -->
+                <div class="modal-footer bg-white">
+                    <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-warning px-4" ng-click="UpdateLeadTime(@Model)">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalCountryTable" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">🌍 Country Transit Days</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body bg-light">
+                    <table id="countryLeadTimeTable" class="table table-bordered">
+                        <thead class="table-success">
+                            <tr>
+                                <th>#</th>
+                                <th>Country Name</th>
+                                <th>Transit Days</th>
+                                <th>ETDDay</th>
+                                @*<th>Create By</th>
+                                <th>Create Date</th>*@
+                                <th>Last Update</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="row in masterCountryList">
+                                <td>{{$index + 1}}</td>
+                                <td>{{row.CountryName}}</td>
+                                <!-- 👇 เปลี่ยนจาก text เป็น input -->
+                                <td>
+                                    <input type="number" class="form-control form-control-sm" ng-model="row.TransitDays" style="background-color: #fff3cd;" />
+                                </td>
+                                <td>
+                                    <select class="form-control form-control-sm" ng-model="row.ETDDay" style="background-color: #fff3cd;">
+                                        <option value=""></option>
+                                        <option value="Sunday">Sunday</option>
+                                        <option value="Monday">Monday</option>
+                                        <option value="Tuesday">Tuesday</option>
+                                        <option value="Wednesday">Wednesday</option>
+                                        <option value="Thursday">Thursday</option>
+                                        <option value="Friday">Friday</option>
+                                        <option value="Saturday">Saturday</option>
+                                    </select>
+                                </td>
+
+                                @*<td>{{row.CreateBy}}</td>
+                                <td>{{row.CreateDate | date:'dd/MM/yyyy HH:mm'}}</td>*@
+                                <td>{{row.LastUpdate | date:'dd/MM/yyyy HH:mm'}}</td>
+                                <!-- 👇 ปุ่ม Update -->
+                                <td>
+                                    <button class="btn btn-sm btn-primary" ng-click="updateTransitDays(row)">
+                                        🔄 Update
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cost Info Card -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center bg-success text-white">
+            <span>🏭 Supplier Lead Time (By Material)</span>
+            <button class="btn btn-light text-success btn-sm" ng-click="openAddLeadTimeModal()">➕ Add</button>
+        </div>
+        <div class="card-body bg-light">
+            <table id="supplierLeadTimeTable" class="table table-sm table-bordered table-striped">
+                <thead class="table-success">
+                    <tr>
+                        <th>#</th>
+                        <th>CountryName</th>
+                        <th>Supplier</th>
+                        <th>MatrClass</th>
+                        <th>MatrCode</th>
+                        <th>Season</th>
+                        <th>LT Fabric</th>
+                        <th>Transit</th>
+                        <th>Clearance</th>
+                        <th>Ratio</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="rows in supplierLeadTimeLista">
+                        <td>{{$index+1}}</td>
+                        <td>{{rows.CountryName}}</td>
+                        <td>{{rows.SupplierCode}} - {{rows.SupplierName}}</td>
+                        <td>{{rows.MatrClass}}</td>
+                        <td>{{rows.MatrCode}}</td>
+                        <td>{{rows.Season}}</td>
+                        <td>{{rows.LT_FabricDays}}</td>
+                        <td>{{rows.TransitDays}}</td>
+                        <td>{{rows.ClearanceDays}}</td>
+                        <td>{{rows.RatioDays}}</td>
+                        <td><span class="badge bg-success">{{rows.TotalLeadTime}}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" ng-click="openEditLeadTimeModal(rows)">✏️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

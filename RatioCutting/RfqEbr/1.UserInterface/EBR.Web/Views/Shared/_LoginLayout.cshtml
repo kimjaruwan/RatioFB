@@ -1,0 +1,764 @@
+﻿
+@using EBR.Web.Services
+@{
+    var pathImages = Url.Content("~/Images/");
+    var parthIcon = pathImages + "YMTHolding.png";
+    var baseurl = Request.Url.GetLeftPart(UriPartial.Authority) + Url.Content("~");
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=10; IE=9; IE=8; IE=7; IE=EDGE" />
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>POGenerateSystem</title>
+
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="shortcut icon" href="~/Images/YMTHolding.png">
+
+
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    @*<script src="~/Styles/Demo/js/theme-script.js"></script>*@
+
+
+    <!-- Favicon -->
+    @*<link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png">*@
+
+    <!-- Apple Touch Icon -->
+    <!-- Bootstrap CSS -->
+    @*<link href="~/Styles/Demo/css/bootstrap.min.css" rel="stylesheet" />*@
+    <!-- Datetimepicker CSS -->
+    @*<link href="~/Styles/Demo/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />*@
+    <!-- animation CSS -->
+    @*<link href="~/Styles/Demo/css/animate.css" rel="stylesheet" />*@
+    <!-- Feathericon CSS -->
+    @*<link href="~/Styles/Demo/css/feather.css" rel="stylesheet" />*@
+    <!-- Summernote CSS -->
+    @*<link href="~/Styles/Demo/plugins/summernote/summernote-bs4.min.css" rel="stylesheet" />*@
+    <!-- Select2 CSS -->
+    @*<link href="~/Styles/Demo/plugins/select2/css/select2.min.css" rel="stylesheet" />*@
+    <!-- Bootstrap Tagsinput CSS -->
+    @*<link href="~/Styles/Demo/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet" />*@
+    <!-- Datatable CSS -->
+    @*<link href="~/Styles/Demo/css/dataTables.bootstrap5.min.css" rel="stylesheet" />*@
+    <!-- Fontawesome CSS -->
+    @*<link href="~/Styles/Demo/plugins/fontawesome/css/fontawesome.css" rel="stylesheet" />*@
+
+
+    @*<link href="~/Styles/Demo/plugins/fontawesome/css/all.min.css" rel="stylesheet" />*@
+
+    <!-- Tabler Icon CSS -->
+    @*<link rel="stylesheet" href="assets/plugins/tabler-icons/tabler-icons.css">*@
+
+    <!-- Color Picker Css -->
+    @*<link rel="stylesheet" href="assets/plugins/@simonwep/pickr/themes/nano.min.css">*@
+
+    <!-- Main CSS -->
+    @*<link href="~/Styles/Demo/css/style.css" rel="stylesheet" />*@
+
+    <style>
+        .form-label {
+            font-weight: 600;
+        }
+
+        .section-title {
+            background-color: #f1f3f5;
+            padding: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1rem;
+        }
+
+        .table-section {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .highlight-box {
+            background-color: #ffeeba;
+            padding: 10px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .page-wrapper {
+            /*max-width: 1440px;
+            margin: 0 auto;
+            padding: 30px;*/
+
+            width: 95vw; /* 95% ของ viewport width */
+            margin: 0 auto; /* จัดกึ่งกลาง */
+        }
+
+        .nav-pills .nav-link {
+            text-align: right;
+            padding: 0.5rem 1rem;
+        }
+
+            .nav-pills .nav-link.active {
+                background-color: #0d6efd;
+            }
+
+        .table-sm td, .table-sm th {
+            padding: 0.5rem;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            border-radius: 0.375rem;
+        }
+        .auto-table {
+            table-layout: auto;
+            width: 100%;
+        }
+
+            .auto-table th {
+                white-space: nowrap;
+                font-weight: 600;
+                font-size: 0.95rem;
+                padding: 0.5rem;
+                vertical-align: middle;
+            }
+
+            .auto-table td input[type="text"] {
+                width: 100%;
+                min-width: 150px;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+    </style>
+
+
+</head>
+
+
+
+@*<body class="bg-soft" ng-app="MainApp">*@
+
+<body ng-app="MainApp" ng-controller="mainController" id="app" ng-init="initUserLogin()">
+
+
+    @*<div class="container bg-primary">*@
+ 
+
+    <header style="background-color: #e6f0ff;" class="border-bottom py-3">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between">
+                <div class="mb-2 mb-md-0">
+                    <div class="d-inline-flex align-items-center text-decoration-none">
+                        <img src="~/Images/YMTHolding.png" alt="Logo" style="max-height: 50px; height: auto;" />
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <span class="me-3 text-primary fw-bold">Welcome,{{userLogin}}</span>
+                    @*<button type="button" class="btn btn-outline-primary" ng-click="gotoLoginPage('qq')">Logout </button>*@
+
+                    <a href="@Url.Action("LogOff", "Home")" class="btn btn-outline-primary">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+    @*</div>*@
+
+
+
+
+
+    <div class="page-wrapper py-3">
+        @RenderBody()
+    </div>
+
+
+
+
+
+
+
+
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/angular")
+    @*@Scripts.Render("~/bundles/addon")*@
+    @Scripts.Render("~/bundles/app")
+
+    <script>
+        window.baseUrl = "@baseurl";
+        window.autherize = "@Url.Action("Index", "Home")";
+        Icon = "@parthIcon";
+    </script>
+
+
+
+    <!-- jQuery -->
+    @*<script src="~/Styles/Demo/js/jquery-3.7.1.min.js"></script>*@
+
+    <!-- Feather Icon JS -->
+    @*<script src="~/Styles/Demo/js/feather.min.js"></script>*@
+
+    <!-- Slimscroll JS -->
+    @*<script src="~/Styles/Demo/js/jquery.slimscroll.min.js"></script>*@
+
+    <!-- Datatable JS -->
+    @*<script src="~/Styles/Demo/js/jquery.dataTables.min.js"></script>
+        <script src="~/Styles/Demo/js/dataTables.bootstrap5.min.js"></script>*@
+    <!-- Bootstrap Core JS -->
+    @*<script src="~/Styles/Demo/js/bootstrap.bundle.min.js"></script>*@
+    <!-- Select2 JS -->
+    @*<script src="~/Styles/Demo/plugins/select2/js/select2.min.js"></script>*@
+
+    <!-- Summernote JS -->
+    @*<script src="~/Styles/Demo/plugins/summernote/summernote-bs4.min.js"></script>*@
+
+    <!-- Datetimepicker JS -->
+    @*<script src="~/Styles/Demo/js/moment.min.js"></script>
+        <script src="~/Styles/Demo/js/bootstrap-datetimepicker.min.js"></script>*@
+
+    <!-- Bootstrap Tagsinput JS -->
+    @*<script src="~/Styles/Demo/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>*@
+
+    <!-- Color Picker JS -->
+    @*<script src="assets/plugins/@simonwep/pickr/pickr.es5.min.js" type="7cc248465db3e0f4ef62ca36-text/javascript"></script>*@
+
+    <!-- Custom JS -->
+    @*<script src="~/Styles/Demo/js/script.js"></script>*@
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <script>
+        let bomVisible = false;
+        function showBomDetails() {
+            bomVisible = !bomVisible;
+            document.getElementById('bom-form-container').style.display = bomVisible ? 'block' : 'none';
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                bomVisible = false;
+                document.getElementById('bom-form-container').style.display = 'none';
+            }
+        });
+
+
+        // SizeTable
+
+        function addRow() {
+            const table = document.getElementById("sizeTable");
+            const columns = table.rows[0].cells.length;
+            const newRow = table.insertRow(-1);
+
+            for (let i = 0; i < columns; i++) {
+                const newCell = newRow.insertCell(i);
+                if (i === 0) {
+                    newCell.innerHTML = `<button class="btn btn-sm p-1 text-danger bg-transparent border-0 icon-btn" onclick="deleteRow(this)"> <i class="bi bi-trash fs-5"></i> </button>`;
+                } else {
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "form-control form-control-sm";
+                    newCell.appendChild(input);
+                }
+            }
+        }
+
+        function submitAddColumn(event) {
+            event.preventDefault();
+
+            const columnName = document.getElementById("newColumnName").value.trim();
+            if (!columnName) return;
+
+            const table = document.getElementById("sizeTable");
+            const headerRow = document.getElementById("headerRow");
+
+            const newHeader = document.createElement("th");
+            newHeader.innerHTML = `${columnName} <button class="btn btn-sm p-1 text-danger bg-transparent border-0 icon-btn" onclick="deleteColumn(this)"><i class="bi bi-trash fs-5"></i></button>`;
+            headerRow.appendChild(newHeader);
+
+            for (let i = 1; i < table.rows.length; i++) {
+                const newCell = table.rows[i].insertCell(-1);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+            // Reset input และปิด Modal
+            document.getElementById("newColumnName").value = "";
+            const modalElement = bootstrap.Modal.getInstance(document.getElementById("addColumnModal"));
+            modalElement.hide();
+        }
+
+        function deleteRow(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+        }
+
+        function deleteColumn(btn) {
+            const headerCell = btn.parentElement;
+            const table = document.getElementById("sizeTable");
+            const index = headerCell.cellIndex;
+
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].deleteCell(index);
+            }
+        }
+
+
+        // SketchTable
+
+        function addRowSketch() {
+            const table = document.getElementById("sketchTable");
+            const columns = table.rows[0].cells.length;
+            const newRow = table.insertRow(-1);
+
+            for (let i = 0; i < columns; i++) {
+                const newCell = newRow.insertCell(i);
+                if (i === 0) {
+                    newCell.innerHTML = `<button class="btn btn-sm p-1 text-danger bg-transparent border-0 icon-btn" onclick="deleteRowSketch(this)"> <i class="bi bi-trash fs-5"></i> </button>`;
+                } else {
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "form-control form-control-sm";
+                    newCell.appendChild(input);
+                }
+            }
+        }
+
+        function submitAddColumnSketch(event) {
+            console.log("TEST")
+            event.preventDefault();
+
+            const columnName = document.getElementById("newColumnNameSketch").value.trim();
+            if (!columnName) return;
+
+            const table = document.getElementById("sketchTable");
+            const headerRow = document.getElementById("headerRowSketch");
+
+            const newHeader = document.createElement("th");
+            newHeader.innerHTML = `${columnName} <button class="btn btn-sm p-1 text-danger bg-transparent border-0 icon-btn" onclick="deleteColumnSketch(this)"><i class="bi bi-trash fs-5"></i></button>`;
+            headerRow.appendChild(newHeader);
+
+            for (let i = 1; i < table.rows.length; i++) {
+                const newCell = table.rows[i].insertCell(-1);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+            // Reset input และปิด Modal
+            //document.getElementById("newColumnName").value = "";
+            //const modalElement = bootstrap.Modal.getInstance(document.getElementById("addColumnSketchModal"));
+            //modalElement.hide();
+
+            // Reset input และปิด Modal (ใช้ new Modal แทน getInstance)
+            document.getElementById("newColumnNameSketch").value = "";
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("addColumnSketchModal"));
+            modal.hide();
+        }
+
+        function deleteRowSketch(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+        }
+
+        function deleteColumnSketch(btn) {
+            const headerCell = btn.parentElement;
+            const table = document.getElementById("sketchTable");
+            const index = headerCell.cellIndex;
+
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].deleteCell(index);
+            }
+        }
+
+        //Color
+
+        function addRowColor() {
+            const table = document.getElementById("colorTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+
+            const actionCell = newRow.insertCell(0);
+            const noCell = newRow.insertCell(1);
+            const colorCell = newRow.insertCell(2);
+           
+
+            // ลำดับแถว (No)
+            const rowCount = table.rows.length;
+            noCell.innerText = rowCount;
+
+            // ช่องใส่ชื่อสี
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "form-control form-control-sm";
+            colorCell.appendChild(input);
+
+            // ปุ่มลบแถว
+            actionCell.innerHTML = `
+                <button class="btn btn-sm p-1 text-danger bg-transparent border-0 icon-btn" onclick="deleteRowColor(this)">
+                    <i class="bi bi-trash fs-5"></i>
+                </button>
+            `;
+        }
+
+        function deleteRowColor(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbers();
+        }
+
+        function updateRowNumbers() {
+            const table = document.getElementById("colorTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+
+        //Main matr
+
+        function addRowMaterial() {
+            const table = document.getElementById("materialTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+
+            const actionCell = newRow.insertCell(0);
+            actionCell.innerHTML = `
+     <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowMaterial(this)">
+         <i class="bi bi-trash fs-5"></i>
+     </button>
+ `;
+
+
+            const noCell = newRow.insertCell(1);
+
+            
+            for (let i = 2; i <= 10; i++) {
+                const newCell = newRow.insertCell(i);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+            // Cell 10: Action (ปุ่มลบ)
+            //const actionCell = newRow.insertCell(0);
+            //actionCell.innerHTML = `
+            //    <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowMaterial(this)">
+            //        <i class="bi bi-trash fs-5"></i>
+            //    </button>
+            //`;
+
+            updateRowNumbersMaterial();
+        }
+
+        function deleteRowMaterial(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbersMaterial();
+        }
+
+        function updateRowNumbersMaterial() {
+            const table = document.getElementById("materialTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+
+        //Sub matr
+
+        function addRowMaterialPrint() {
+            const table = document.getElementById("materialPrintTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+
+            const actionCell = newRow.insertCell(0);
+            actionCell.innerHTML = `
+     <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowMaterialPrint(this)">
+         <i class="bi bi-trash fs-5"></i>
+     </button>
+ `;
+            // Cell 0: No
+            const noCell = newRow.insertCell(1);
+
+            // Cell 1-8: input
+            for (let i = 2; i <= 9; i++) {
+                const newCell = newRow.insertCell(i);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+            // Cell 9: Action (ปุ่มลบ)
+           
+
+            updateRowNumbersMaterialPrint();
+        }
+
+        function deleteRowMaterialPrint(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbersMaterialPrint();
+        }
+
+        function updateRowNumbersMaterialPrint() {
+            const table = document.getElementById("materialPrintTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+
+        //Zipper
+
+        function addRowZipper() {
+            const table = document.getElementById("zipperTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            // Cell 9: Action (ปุ่มลบ)
+            const actionCell = newRow.insertCell(0);
+            actionCell.innerHTML = `
+     <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowZipper(this)">
+         <i class="bi bi-trash fs-5"></i>
+     </button>
+ `;
+
+            // Cell 0: No
+            const noCell = newRow.insertCell(1);
+
+            // Cell 1-8: input
+            for (let i = 2; i <= 9; i++) {
+                const newCell = newRow.insertCell(i);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+           
+
+            updateRowNumbersZipper();
+        }
+
+        function deleteRowZipper(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbersZipper();
+        }
+
+        function updateRowNumbersZipper() {
+            const table = document.getElementById("zipperTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+        //Sewing
+        function addRowThread() {
+            const table = document.getElementById("threadTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            // Cell 8: Action (ปุ่มลบ)
+            const actionCell = newRow.insertCell(0);
+            actionCell.innerHTML = `
+       <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowThread(this)">
+           <i class="bi bi-trash fs-5"></i>
+       </button>
+   `;
+
+            // Cell 0: No
+            const noCell = newRow.insertCell(1);
+
+            // Cell 1-7: input
+            for (let i = 2; i <= 8; i++) {
+                const newCell = newRow.insertCell(i);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+         
+
+            updateRowNumbersThread();
+        }
+
+        function deleteRowThread(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbersThread();
+        }
+
+        function updateRowNumbersThread() {
+            const table = document.getElementById("threadTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+
+        // Acc
+        function addRowAccessories() {
+            const table = document.getElementById("accessoriesTable").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+
+
+            // Cell 6: Action
+            const actionCell = newRow.insertCell(0);
+            actionCell.innerHTML = `
+                <button class="btn btn-sm p-1 text-danger bg-transparent border-0" onclick="deleteRowAccessories(this)">
+                    <i class="bi bi-trash fs-5"></i>
+                </button>
+            `;
+
+
+
+            // Cell 0: No
+            const noCell = newRow.insertCell(1);
+
+            // Cell 1-5: input
+            for (let i = 2; i <= 6; i++) {
+                const newCell = newRow.insertCell(i);
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "form-control form-control-sm";
+                newCell.appendChild(input);
+            }
+
+
+            updateRowNumbersAccessories();
+        }
+
+        function deleteRowAccessories(btn) {
+            const row = btn.closest("tr");
+            row.remove();
+            updateRowNumbersAccessories();
+        }
+
+        function updateRowNumbersAccessories() {
+            const table = document.getElementById("accessoriesTable").getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[1].innerText = i + 1;
+            }
+        }
+
+
+
+
+
+        // Other
+
+        let processCount = 0;
+
+        const initialProcesses = [
+            {
+                name: "RB/TSS40LF/25SS/DGN/SLC3/KM",
+                data: [
+                    { parameter: "Temperature", first: "145°C", second: "145°C", remarks: "Press twice" },
+                    { parameter: "Pressure", first: "1kg/cm²", second: "1kg/cm²", remarks: "Coldrelease" },
+                    { parameter: "Time", first: "5 sec.", second: "15 sec.", remarks: "20231213 MAP" }
+                ]
+            },
+            {
+                name: "TSS/DRYAEROFLOW/LFH",
+                data: [
+                    { parameter: "Temperature", first: "145°C", second: "145°C", remarks: "Press twice" },
+                    { parameter: "Pressure", first: "1kg/cm²", second: "1kg/cm²", remarks: "Coldrelease" },
+                    { parameter: "Time", first: "5 sec.", second: "15 sec.", remarks: "20230303" }
+                ]
+            }
+        ];
+
+        // ฟังก์ชันเพิ่มสูตรใหม่ (แบบว่าง)
+        function addNewProcess() {
+            processCount++;
+
+            createProcess({
+                name: `New process ${processCount}`,
+                data: [
+                    { parameter: "Temperature", first: "", second: "", remarks: "" },
+                    { parameter: "Pressure", first: "", second: "", remarks: "" },
+                    { parameter: "Time", first: "", second: "", remarks: "" }
+                ]
+            });
+        }
+
+        // ฟังก์ชันสร้างตารางจากข้อมูล
+        function createProcess(processData) {
+            const container = document.getElementById("processContainer");
+            const processDiv = document.createElement('div');
+            processDiv.className = 'mb-5';
+            processDiv.id = `process-${Date.now()}`; // ใช้ timestamp ป้องกัน id ซ้ำ
+
+            processDiv.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <input type="text" class="form-control form-control-sm fw-bold text-center" value="${processData.name}" style="max-width: 300px;">
+                    <button class="btn btn-sm btn-danger ms-2" onclick="deleteProcess('${processDiv.id}')">
+                        <i class="bi bi-trash"></i> Delete Process
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Parameter</th>
+                                <th>1st Setting</th>
+                                <th>2nd Setting</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${processData.data.map(row => `
+                                <tr>
+                                    <td>${row.parameter}</td>
+                                    <td><input type="text" class="form-control form-control-sm text-center" value="${row.first}" /></td>
+                                    <td><input type="text" class="form-control form-control-sm text-center" value="${row.second}" /></td>
+                                    <td><input type="text" class="form-control form-control-sm text-center" value="${row.remarks}" /></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.appendChild(processDiv);
+        }
+
+        // ฟังก์ชันลบตาราง
+        function deleteProcess(id) {
+            const processDiv = document.getElementById(id);
+            if (processDiv) {
+                processDiv.remove();
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function () {
+            initialProcesses.forEach(proc => {
+                createProcess(proc);
+            });
+        });
+
+    </script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

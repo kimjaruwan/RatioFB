@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "_LoginLayoutNew";
+    Layout = "~/Views/Shared/_LoginLayoutNew.cshtml";
+}
+
+
+<div ng-controller="mainController">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card login-card p-4">
+                <div class="card-body">
+                    <div class="mb-1">
+                        <div class="d-flex justify-content-center align-items-center w-100 text-decoration-none mb-0">
+                            <img src="~/Images/YMTHolding.png" alt="Logo" style="max-height: 100px; height: auto;" />
+
+                        </div>
+                        <h3 class="card-title text-center mb-0">Sign In</h3>
+                    </div>
+                        <form>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" id="username" class="form-control" placeholder="Enter username" required
+                                       ng-model="EmpDetails.EmpNo">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" class="form-control" placeholder="Enter password" required
+                                       ng-model="EmpDetails.EmpPass">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary" ng-click="SaveLogin(EmpDetails)">Login</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>

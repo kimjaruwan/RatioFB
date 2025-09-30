@@ -1,0 +1,125 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Project_Ratio\\RatioCutting\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|d:\\project_ratio\\ratiocutting\\rfqebr\\1.userinterface\\ebr.web\\views\\shared\\_layoutratiodocument.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\views\\shared\\_layoutratiodocument.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|D:\\Project_Ratio\\RatioCutting\\rfqebr\\1.userinterface\\ebr.web\\views\\home\\ratiomain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\views\\home\\ratiomain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|D:\\Project_Ratio\\RatioCutting\\rfqebr\\1.userinterface\\ebr.web\\views\\home\\ratiodocument.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\views\\home\\ratiodocument.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|D:\\Project_Ratio\\RatioCutting\\rfqebr\\1.userinterface\\ebr.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|D:\\Project_Ratio\\RatioCutting\\rfqebr\\1.userinterface\\ebr.web\\scripts\\ratioui.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\scripts\\ratioui.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|D:\\Project_Ratio\\RatioCutting\\rfqebr\\1.userinterface\\ebr.web\\scripts\\app\\controllers\\mainappctrl.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{9E076997-5CEB-447D-BE51-62BD29A962B9}|RfqEbr\\1.UserInterface\\EBR.Web\\EBR.Web.csproj|solutionrelative:rfqebr\\1.userinterface\\ebr.web\\scripts\\app\\controllers\\mainappctrl.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_LayoutRatioDocument.cshtml",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Shared\\_LayoutRatioDocument.cshtml",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Shared\\_LayoutRatioDocument.cshtml",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Shared\\_LayoutRatioDocument.cshtml",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Shared\\_LayoutRatioDocument.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T14:40:54.708Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RatioMain.cshtml",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioMain.cshtml",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioMain.cshtml",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioMain.cshtml",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioMain.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAcwDkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T13:46:52.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RatioDocument.cshtml",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioDocument.cshtml",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioDocument.cshtml",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioDocument.cshtml",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Views\\Home\\RatioDocument.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAHcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-23T06:53:51.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAANwFAAAAAAAAAAAwwOQFAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-16T15:27:59.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MainAppCtrl.js",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\app\\controllers\\MainAppCtrl.js",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\app\\controllers\\MainAppCtrl.js",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\app\\controllers\\MainAppCtrl.js",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\app\\controllers\\MainAppCtrl.js",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-18T07:31:44.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RatioUi.js",
+              "DocumentMoniker": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\RatioUi.js",
+              "RelativeDocumentMoniker": "RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\RatioUi.js",
+              "ToolTip": "D:\\Project_Ratio\\RatioCutting\\RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\RatioUi.js",
+              "RelativeToolTip": "RfqEbr\\1.UserInterface\\EBR.Web\\Scripts\\RatioUi.js",
+              "ViewState": "AgIAAFkKAAAAAAAAAAAAwGEKAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-17T16:21:47.083Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

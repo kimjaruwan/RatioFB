@@ -1,0 +1,299 @@
+﻿
+@using EBR.Web.Services
+@{
+    var pathImages = Url.Content("~/Images/");
+    var parthIcon = pathImages + "YMTHolding.png";
+    var baseurl = Request.Url.GetLeftPart(UriPartial.Authority) + Url.Content("~");
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=10; IE=9; IE=8; IE=7; IE=EDGE" />
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>POGenerateSystem</title>
+
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="shortcut icon" href="~/Images/YMTHolding.png">
+
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+    <!-- AngularJS -->
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>-->
+    @*UI Grid*@
+    <link href="~/Scripts/ui-grid.min.css" rel="stylesheet" />
+
+
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+
+
+
+
+    <style>
+
+                body {
+                    background-color: #ffffff;
+                    font-family: 'Segoe UI', sans-serif;
+                    padding-bottom: 70px; /* เท่ากับความสูงของ footer */
+                    /*color: #2e4730;*/
+                }
+
+                .custom-header-light {
+                    background-color: #cde5da !important;
+                    color: #1f3a2f !important; /* หรือใช้ red ถ้าทดสอบ */
+                }
+
+                    .custom-header-light * {
+                        color: #1f3a2f !important; /* ให้ข้อความข้างในเปลี่ยนด้วย */
+                    }
+
+                    .custom-header-light .btn {
+                        color: #1f3a2f !important;
+                        border-color: #1f3a2f !important;
+                    }
+
+
+
+
+                .custom-header-green {
+                    background-color: #1b4d3e !important; /* Dark Emerald Green */
+                    color: #ffffff !important;
+                }
+
+                    .custom-header-green * {
+                        color: #ffffff !important;
+                    }
+
+                    .custom-header-green .btn {
+                        color: #ffffff !important;
+                        border-color: #ffffff !important;
+                    }
+
+                        .custom-header-green .btn:hover {
+                            background-color: #ffffff !important;
+                            color: #1b4d3e !important;
+                        }
+
+
+                /*
+                header.bg-dark {
+                    background-color: #2c2c2c !important;
+                }
+                header.bg-dark {
+                    background-color: #cde5da !important;
+                    color: red !important;
+                }
+        */
+
+                .card.bg-secondary {
+                    background-color: #2b2b2b !important;
+                }
+
+                .card-header.bg-dark {
+                    background-color: #1c1c1c !important;
+                }
+
+                .page-wrapper {
+                    width: 95vw;
+                    margin: 0 auto;
+                }
+
+                .table-scroll-area {
+                    max-height: calc(100vh - 150px);
+                    overflow-y: auto;
+                }
+
+                .card-body.table-scroll-area {
+                    padding: 0 !important;
+                }
+
+                .table-responsive-sm table {
+                    margin: 0 !important;
+                    overflow-x: auto;
+                    max-width: 100%;
+                }
+
+                .table-active {
+                    background-color: #f5f5f5;
+                }
+
+                .table th, .table td {
+                    padding: 0.4rem 0.5rem;
+                    font-size: 0.85rem;
+                    vertical-align: middle;
+                    white-space: nowrap;
+                    white-space: normal !important;
+                    /* border: 1px solid red;*/
+                }
+
+                .table thead th {
+                    background-color: #e0f0e5;
+                    color: #2e4730;
+                    font-weight: 600;
+                }
+
+                .card {
+                    background-color: #ffffff;
+                    border: 1px solid #c3e6cb;
+                    box-shadow: 0 0 6px rgba(0, 0, 0, 0.02);
+                    border-radius: 0.5rem;
+                }
+
+                .badge {
+                    font-size: 0.7rem;
+                    padding: 0.35em 0.6em;
+                }
+
+                .badge-status-closed {
+                    background-color: #d2f4e8;
+                    color: #1a6e5a;
+                }
+
+                .badge-status-cancelled {
+                    background-color: #fbe4e6;
+                    color: #cc2c3d;
+                }
+
+                .badge-status-na {
+                    background-color: #e2e8ec;
+                    color: #3e4c55;
+                }
+
+                .dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link {
+                    background-color: #198754;
+                    border-color: #198754;
+                    color: white;
+                }
+
+                .dataTables_wrapper .dataTables_paginate .pagination .page-link {
+                    color: #198754;
+                }
+
+                tr:hover {
+                    cursor: pointer;
+                }
+
+                h4 {
+                    color: #2e4730;
+                }
+
+                table.dataTable {
+                    table-layout: auto !important;
+                    width: 100% !important;
+                }
+
+                .footer-fixed {
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    background-color: #fff;
+                    border-top: 1px solid #ddd;
+                    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+                    z-index: 999;
+                }
+
+                .highlight-purqty {
+                    background-color: #fff9c4 !important; /* pastel yellow */
+                }
+
+
+
+                
+
+                .custom-tabs .nav-link {
+                    color: #198754; /* เขียวแบบปุ่ม Bootstrap */
+                    border: none;
+                    border-radius: 0;
+                    background-color: #f8f9fa;
+                    font-weight: 500;
+                }
+
+                    .custom-tabs .nav-link.active {
+                        background-color: #198754;
+                        color: #fff;
+                        border-bottom: 3px solid #198754;
+                    }
+                /* กำหนดเฉพาะ row ของ DataTable ที่มี bg-danger + bg-opacity-10 */
+                table.dataTable tbody tr.bg-danger.bg-opacity-10 {
+                    background-color: rgba(220, 53, 69, 0.1) !important;
+                }
+
+                /* กรณี mouseover ยังไม่เปลี่ยน */
+                table.dataTable.table-hover tbody tr.bg-danger.bg-opacity-10:hover {
+                    background-color: rgba(220, 53, 69, 0.15) !important;
+                }
+
+
+                .row-disabled td {
+                    cursor: not-allowed;
+                }
+
+
+    </style>
+
+
+</head>
+
+
+<body ng-app="myApp" ng-controller="MainCtrls">
+
+    @*<header class="border-bottom py-3 bg-dark">*@
+    <header class="custom-header-green py-2 sticky-top">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between text-white">
+                <div class="d-inline-flex align-items-center mb-2 mb-md-0">
+                    <img  src="~/Images/YMTHolding.png" alt="Logo" style="max-height: 50px; height: auto;" />
+                </div>
+                <div class="text-end">
+                    <span class="me-3 fw-bold">Welcome, @ViewBag.Username</span>
+                    <a href="@Url.Action("LogOff", "Home")" class="btn btn-outline-light">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="page-wrapper py-3">
+        @RenderBody()
+    </div>
+
+
+
+    <script>
+        window.baseUrl = "@baseurl";
+        window.autherize = "@Url.Action("Index", "Home")";
+        Icon = "@parthIcon";
+    </script>
+
+    <!-- JS Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="~/Scripts/ui-grid.min.js"></script>
+
+  
+
+    <script src="@Url.Content("~/Scripts/POUi.js")"></script>
+
+
+</body>
+</html>

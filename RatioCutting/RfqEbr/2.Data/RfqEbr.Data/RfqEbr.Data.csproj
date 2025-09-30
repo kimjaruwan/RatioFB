@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{05DB26AE-0CF2-4737-A570-373B3BDF57CF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RfqEbr.Data</RootNamespace>
+    <AssemblyName>RfqEbr.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\kblackbox.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\CrystalDecisions.CrystalReports.Engine.1.0.0\lib\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\CrystalDecisions.ReportSource.1.0.0\lib\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\CrystalDecisions.Shared.1.0.0\lib\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.6.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\QRCoder.1.6.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Configuration\AuthUserConfig.cs" />
+    <Compile Include="Configuration\MatrInPlanningNoModelConfig.cs" />
+    <Compile Include="Configuration\OrderInPlanningNoModelConfig.cs" />
+    <Compile Include="Configuration\PlanningRequestModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_AllocationDetail_logModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_CountryLeadTimeModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_DetailModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_BotTriggerQueueConfig.cs" />
+    <Compile Include="Configuration\POGenn_Detail_logModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_Master_SupplierLeadTimeFBModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_TemplateJobLotConfig.cs" />
+    <Compile Include="Configuration\POGenn_JobLotStocklogModelConfig.cs" />
+    <Compile Include="Configuration\PoGenn_MatrInPlanningStatusConfig.cs" />
+    <Compile Include="Configuration\POGenn_TemplatePOConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_ForSuppLeadTimeModelConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_MatrByOrderInPlanningModelConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_SuppLeadTime_DisplayModelConfig.cs" />
+    <Compile Include="Configuration\View_INet_SumStockFreeQtyModelConfig.cs" />
+    <Compile Include="Configuration\View_RatioFabricColorDetailModelConfig.cs" />
+    <Compile Include="Configuration\View_RatioFabricHeaderInfoModelConfig.cs" />
+    <Compile Include="Configuration\View_RatioFabricQtyDetailModelConfig.cs" />
+    <Compile Include="Configuration\VPOGenn_RatioConfig.cs" />
+    <Compile Include="Configuration\PoGenn_RatioConfig.cs" />
+    <Compile Include="Configuration\POGenn_HeaderModelConfig.cs" />
+    <Compile Include="Configuration\POGenn_Header_logModelConfig.cs" />
+    <Compile Include="Configuration\SewingAppConfig.cs" />
+    <Compile Include="Configuration\SuppInPlanningModelConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_CheckCfmSameSuppModelConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_MartListMRPStatusModelConfig.cs" />
+    <Compile Include="Configuration\View_GenPO_NonSuppModelConfig.cs" />
+    <Compile Include="Configuration\YMTGUserConfiguration.cs" />
+    <Compile Include="Configuration\AuthorizeSystemMasterConfiguration.cs" />
+    <Compile Include="Core\CustomCore.cs" />
+    <Compile Include="Core\ContextCore.cs" />
+    <Compile Include="Core\UnitOfWorkCore.cs" />
+    <Compile Include="DynamicDbContext.cs" />
+    <Compile Include="Helpers\IRepositoryProvider.cs" />
+    <Compile Include="Helpers\RepositoryFactories.cs" />
+    <Compile Include="Helpers\RepositoryProvider.cs" />
+    <Compile Include="Context.cs" />
+    <Compile Include="Core\EFRepository.cs" />
+    <Compile Include="Factories.cs" />
+    <Compile Include="Repository\AuthorizeSystemMasterRepository.cs" />
+    <Compile Include="Repository\CustomRepository.cs" />
+    <Compile Include="UnitOfWork.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Resources\kblackbox.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RfqEbr.Data.Contracts\RfqEbr.Data.Contracts.csproj">
+      <Project>{ea4093b5-8fc6-4858-b7c4-39ad5385d9e8}</Project>
+      <Name>RfqEbr.Data.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\3.Model\RfqEbr.Models\RfqEbr.Models.csproj">
+      <Project>{b4509fb0-56d1-4fba-827a-14b856a25bcc}</Project>
+      <Name>RfqEbr.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

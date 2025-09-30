@@ -1,0 +1,358 @@
+﻿@{
+    ViewBag.Title = "Ratio Fabric";
+    Layout = "~/Views/Shared/_LayoutRatioMain.cshtml";
+}
+<style>
+    .btn-add {
+        background-color: #1b4d3e; /* เขียวเข้ม */
+        color: #fff;
+        border: none;
+    }
+
+        .btn-add:hover {
+            background-color: #145c3d; /* เขียวเข้มขึ้น */
+            color: #fff;
+        }
+
+    .btn-remove {
+        background-color: #cde5da; /* เขียวอ่อน */
+        color: #1b4d3e;
+        border: 1px solid #1b4d3e;
+    }
+
+        .btn-remove:hover {
+            background-color: #a7d0be; /* เขียวอ่อนเข้ม */
+            color: #fff;
+        }
+
+    /* ทำให้ตาราง responsive ได้จริง */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* input ใน table ไม่ให้ใหญ่เกิน */
+    .table td input.form-control-sm {
+        min-width: 60px; /* กำหนดความกว้างขั้นต่ำ */
+        max-width: 100px; /* กำหนดความกว้างสูงสุด */
+        padding: 2px 4px;
+        font-size: 0.85rem; /* เล็กลงให้เห็นเต็มช่อง */
+        text-align: center; /* จัดกลางตัวเลข */
+    }
+
+    /* ลดหัวตาราง */
+    .table th {
+        white-space: nowrap; /* ป้องกันตัดบรรทัด */
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+    .ratio-input {
+        background-color: #fff3cd !important; /* เหลืองอ่อนแบบ Bootstrap warning background */
+        font-weight: bold;
+        text-align: center;
+    }
+    .layer-input {
+        background-color: #cfe2ff !important; /* ฟ้าอ่อน (Bootstrap info background) */
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+
+<div class="w-100 px-3" ng-init="GetLoadPage(); GetRatioListByOrder(@Model,'YPSO-25-1806');">
+    @*ng-init="GetRatioListByOrder(@Model,'YPSO-25-1806')"*@
+    <!-- หัวข้อ OrderNo ใหญ่ -->
+    @*<div class="mb-3 border-bottom pb-2">
+            <h4 class="fw-bold text-success">
+                OrderNo : {{ ratioColorDetail[0].OrderNo }}
+            </h4>
+            <h4 class="fw-bold text-success">
+                Style : {{ ratioColorDetail[0].Style }}
+            </h4>
+            <h5 class="fw-bold text-primary">
+                รวมทั้งหมด : {{ grandTotalQty }} PCS
+            </h5>
+        </div>*@
+
+
+    <!--<div class="card shadow-sm mb-3">
+        <div class="card-body bg-light border-bottom">
+            <div class="row align-items-center">
+                <!-- OrderNo + Style -->
+    <!--<div class="col-md-6">
+        <h4 class="fw-bold text-success mb-1">
+            OrderNo : {{  ratioColorDetail[0].OrderNo }}
+        </h4>
+        <h5 class="fw-bold text-dark mb-0">
+            Style : {{ ratioColorDetail[0].Style }}
+        </h5>
+    </div>-->
+    @*{{ orderHeader.Division }}
+        {{ orderHeader.Season }}-->*@
+    <!--<!-- Division + Season -->
+    <!--<div class="col-md-3">
+        <p class="mb-1"><span class="fw-bold">Division:</span> {{ orderHeader.Division }}</p>
+        <p class="mb-0"><span class="fw-bold">Season:</span> {{ orderHeader.Season }}</p>
+    </div>-->
+    @*{{ orderHeader.Customer }}
+        {{ orderHeader.OrderQty | number }}-->*@
+    <!-- Customer + Qty -->
+    <!--<div class="col-md-3 text-md-end">
+                    <p class="mb-1"><span class="fw-bold">Customer:</span></p>
+                    <p class="mb-1"><span class="fw-bold">Total order:</span></p>
+                </div>
+            </div>
+        </div>
+    </div>-->
+    <!-- Filter: Datalist (Cascading) -->
+    <div class="row g-2 p-4">
+        <!-- PlanningNo: กรอง OrderNo เท่านั้น -->
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Planning No.</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.PlanningNo"
+                   list="planningNoList"
+                   ng-change="onPlanningChange()">
+            <datalist id="planningNoList">
+                <option ng-repeat="v in planningNoList" value="{{v}}"></option>
+            </datalist>
+        </div>
+
+        <!-- OrderNo: เมื่อเลือกแล้วจะ auto-fill ฟิลด์รายละเอียด -->
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Order No.</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.OrderNo"
+                   list="orderNoList"
+                   ng-change="onOrderChange()">
+            <datalist id="orderNoList">
+                <option ng-repeat="v in orderNoList" value="{{v}}"></option>
+            </datalist>
+        </div>
+
+        <!-- รายละเอียด: แสดงค่าอัตโนมัติเมื่อเลือก OrderNo (readonly) -->
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Season</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.sOrderSeason"
+                   ng-readonly="!!filters.OrderNo">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Style</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.Style"
+                   ng-readonly="!!filters.OrderNo">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Division</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.Division"
+                   ng-readonly="!!filters.OrderNo">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Customer</label>
+            <input class="form-control form-control-sm"
+                   ng-model="filters.sCustomer"
+                   ng-readonly="!!filters.OrderNo">
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label fw-bold small">Order Qty</label>
+            <input class="form-control form-control-sm text-end"
+                   ng-model="filters.OrderQty"
+                   ng-readonly="!!filters.OrderNo">
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-outline-secondary btn-sm w-100" ng-click="clearFilters()">Clear</button>
+        </div>
+    </div>
+
+
+    <!-- Card ข้อมูล: Color, Part, Qty + ตาราง -->
+    <div class="card w-100 mb-3" ng-repeat="c in ratioColorDetail">
+        <div class="card-header">Detail</div>
+        <div class="card-body">
+
+            <!-- ข้อมูล Color, Part, Qty -->
+            <div class="row g-3 mb-3">
+                <!-- Fabric -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Fabric</label>
+                    <input type="text" class="form-control form-control-sm" ng-value="c.MatrCode" readonly>
+                </div>
+
+                <!-- Width -->
+                <div class="col-md-2">
+
+                    <label class="form-label fw-bold">Width</label>
+
+                    <div class="input-group input-group-sm">
+
+                        <input type="text" class="form-control ratio-input" ng-value="c.FBWidth">
+
+                        <span class="input-group-text">INCH</span>
+
+                    </div>
+                </div>
+
+                <!-- Color Way -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Color Way</label>
+                    <input type="text" class="form-control form-control-sm" ng-value="c.ColorWay" readonly>
+                </div>
+
+                <!-- Part -->
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">Part</label>
+                    <input type="text" class="form-control form-control-sm" ng-value="c.Part" readonly>
+                </div>
+
+                <!-- Qty -->
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">Qty</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-value="c.TotalQty" readonly>
+                        <span class="input-group-text">PCS</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- ตาราง -->
+            <div class="table-responsive">
+                <table class="table table-bordered text-center align-middle">
+                    <thead>
+                        <!-- แถวที่ 1 -->
+                        <tr style="background:#ccc">
+                            <th rowspan="2">จำนวนชั้น / LAYER</th>
+                            <th>
+                                SIZE / Breakdown
+                            </th>
+
+                            <!-- Dynamic Size Header -->
+                            <th ng-repeat="s in c.Sizes track by $index" colspan="2">{{ s.Size }}</th>
+
+                            <th>TOTAL</th>
+                            <th colspan="2">ใช้ผ้าต่อตัว</th>
+                            <th colspan="3">LENGTH</th>
+                            <th rowspan="2" class="bg-warning text-dark">USED ACTUAL</th>
+
+                            <th rowspan="2">MRP เผื่อ 2 %</th>
+
+                            <th rowspan="2">LEFTOVER FABRIC</th>
+                            <th rowspan="2">APPROVEDBY</th>
+                        </tr>
+
+                        @*(Garment Color)*@
+                        <!-- แถวที่ 2 -->
+                        <tr style="background:#eee">
+                            <th>
+                                COM :
+                                <span style="color:#0d6efd;font-weight:700">{{ c.ColorCode }}</span>
+
+                            </th>
+                            <th class="bg-warning text-dark" ng-repeat-start="s in c.Sizes track by $index">
+                                Ratio
+                            </th>
+                            <th ng-repeat-end>{{ s.Qty }}</th>
+
+                            <!-- TOTAL -->
+                            <th>{{ c.TotalQty }}</th>
+
+                            <th>MRP RATIO</th>
+                            <th>Production</th>
+
+                            <th class="bg-warning text-dark">YD</th>
+                            <th class="bg-warning text-dark">INCH</th>
+                            <th>MARK + 2</th>
+
+
+                        </tr>
+                    </thead>
+
+
+
+                    <tbody>
+                        <tr ng-repeat="row in c.Plan track by $index">
+                            <!-- Layer -->
+                            <td>
+                                <input type="number" class="form-control form-control-sm layer-input"
+                                       ng-model="row.Layer" readonly>
+                            </td>
+
+                            <!-- COM -->
+                            <td>
+                                <input type="number" class="form-control form-control-sm"
+                                       ng-model="row.COM" readonly>
+                            </td>
+
+                            <!-- Dynamic Size (Ratio / Value) -->
+                            <td ng-repeat-start="s in c.Sizes track by $index">
+                                <input type="number" class="form-control form-control-sm ratio-input"
+                                       ng-model="row.Ratios[s.Size]" readonly>
+                            </td>
+                            <td ng-repeat-end>
+                                <input type="number" class="form-control form-control-sm"
+                                       ng-model="row.Values[s.Size]" readonly>
+                            </td>
+
+                            <!-- TOTAL -->
+                            <td>
+                                <input type="number" class="form-control form-control-sm"
+                                       ng-model="row.Total" readonly>
+                            </td>
+
+                            <!-- ใช้ผ้าต่อตัว -->
+                            <td><input type="text" class="form-control form-control-sm" ng-model="row.Usage1"></td>
+                            <td><input type="text" class="form-control form-control-sm" ng-model="row.Usage2"></td>
+
+                            <!-- LENGTH -->
+                            <td><input type="text" class="form-control form-control-sm ratio-input" ng-model="row.LengthYD"></td>
+                            <td><input type="text" class="form-control form-control-sm ratio-input" ng-model="row.LengthINCH"></td>
+                            <td><input type="text" class="form-control form-control-sm" ng-model="row.LengthMark"></td>
+
+                            <!-- USED ACTUAL -->
+                            <td><input type="text" class="form-control form-control-sm ratio-input" ng-model="row.UsedActual"></td>
+
+                            <!-- MRP เผื่อ 2% -->
+                            <td>
+                                <input type="number" class="form-control form-control-sm"
+                                       ng-model="row.MrpWithBuffer"
+                                       ng-value="row.Total * 1.02 | number:0" readonly>
+                            </td>
+
+                            <!-- LEFTOVER -->
+                            <td><input type="text" class="form-control form-control-sm" ng-model="row.Leftover"></td>
+
+                            <!-- APPROVED BY -->
+                            <td><input type="text" class="form-control form-control-sm" ng-model="row.ApprovedBy"></td>
+                        </tr>
+                    </tbody>
+
+
+
+
+
+                </table>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,791 @@
+﻿@{
+    ViewBag.Title = "_LoginLayoutNew";
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+
+@model int
+
+<style>
+    #RatioTable {
+        table-layout: fixed;
+        width: 100% !important;
+    }
+
+        #RatioTable th, #RatioTable td {
+            white-space: nowrap;
+        }
+</style>
+<div class="text-end p-2 me-4">
+    <button id="btnMasterLeadTime" class="btn btn-success px-4" ng-click="goToMasterLeadTime(@Model)">
+        Master Lead Time
+    </button>
+</div>
+<div class="card" ng-init="GetPlanningRequestList(@Model)">
+
+    <div class="card mt-3 shadow-sm">
+
+        <div class="card-header border-bottom p-0">
+            <ul class="nav nav-tabs nav-fill custom-tabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="generatePo-tab" data-bs-toggle="tab" data-bs-target="#generatePoTab" type="button" role="tab">
+                        📝 Generate PO
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="Ratio-tab" data-bs-toggle="tab" data-bs-target="#RatioPoTab" type="button" role="tab"
+                            ng-click="CheckRatio(@Model)" onclick="localStorage.setItem('activeTab', 'Ratio-tab')">
+                        📝 Ratio
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="log-tab" data-bs-toggle="tab" data-bs-target="#logTab" type="button" role="tab">
+                        📄 PO Log
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body tab-content p-0">
+            <div class="tab-pane fade show active" id="generatePoTab" role="tabpanel">
+                <!-- เนื้อหา Generate PO -->
+                <div class="container-py-4">
+                    <div class="row p-4">
+                        <div class="col-md-6 mx-auto">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header border-bottom">
+                                    <h5 class="mb-0">Planning Request</h5>
+                                </div>
+                                <div class="card-body table-scroll-area p-0">
+                                    <div class="table-responsive-sm mb-0">
+                                        <table id="planningTable" class="table table-sm table-bordered table-centered table-hover mb-0">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Planning No</th>
+                                                    <th>Planning Date</th>
+                                                    <th>Ship Date</th>
+                                                    <th>Program</th>
+                                                    <th>Cust.</th>
+                                                    <th>Season</th>
+                                                    <th>Status</th>
+                                                    <th>P/O Count</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mx-auto">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header border-bottom">
+                                    <h5 class="mb-0">Order list</h5>
+                                </div>
+                                <div class="card-body table-scroll-area p-0">
+                                    <div class="table-responsive-sm mb-0">
+                                        <table id="orderTable" class="table table-sm table-bordered table-centered table-hover mb-0">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Order No</th>
+                                                    <th>Ship Date</th>
+                                                    <th>Final Destination</th>
+                                                    <th>Actual Qty</th>
+                                                    <th>Matr Cfm</th>
+                                                    <th>Cut Date</th>
+                                                    <th>Print Date</th>
+                                                    <th>Sew Date</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="materialCard">
+                        <div class="row p-4">
+                            <div class="col-md-4 mx-auto">
+                                <div class="card h-100 shadow-sm">
+
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">Supplier</h5>
+                                        <div>
+                                            <select id="filterPOType" class="form-select form-select-sm">
+                                                <option value="">-- Select PO Type --</option>
+                                                <option value="ALL">ALL</option>
+                                                <option value="Fabric">Fabric</option>
+                                                <option value="ACC">ACC</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="card-body table-scroll-area p-0">
+                                        <div class="table-responsive-sm mb-0">
+                                            <table id="poTempTable" class="table table-sm table-bordered table-hover mb-0" style="width: 100%">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th><input type="checkbox" id="selectAllPO" /></th>
+                                                        <th>#</th>
+                                                        <th>Supp</th>
+                                                        <th>Supp Name</th>
+                                                        <th>Contact</th>
+                                                        <th>PaymentTerm</th>
+                                                        <th>CreditDay</th>
+                                                        <th>PaymentDetail</th>
+                                                        <th>PriceTerm</th>
+                                                        <th>Season</th>
+                                                        <th>Country</th>
+                                                        <th>Currency</th>
+                                                        <th>WarehouseIN</th>
+                                                        <th>TypePO</th>
+                                                        <th>TypeImport</th>
+                                                    </tr>
+                                                </thead>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-8 mx-auto">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Materials</h5>
+                                    </div>
+                                    <div class="card-body table-scroll-area p-0">
+                                        <div class="table-responsive-sm mb-0">
+                                            <table id="materialTable" class="table table-sm table-bordered table-hover mb-0">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th>#</th>
+                                                        <th>Supp</th>
+                                                        <th>MatrClass</th>
+                                                        <th>MatrCode</th>
+                                                        <th>Color</th>
+                                                        <th>Size</th>
+                                                        <th>QtyUnit</th>
+                                                        <th>Currency</th>
+                                                        <th>Price</th>
+                                                        <th>ReqQty</th>
+                                                        <th>RatioFBQty</th>
+                                                        <th>%Loss</th>
+                                                        <th>+/-Loss</th>
+                                                        <th>PurQty</th>
+                                                        <th>StkQty</th>
+                                                        <th>FreeQty</th>
+                                                        <th>POQty</th>
+                                                        <th>PONo</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="logTab" role="tabpanel">
+                <div class="card h-100 shadow-sm p-2">
+                    <div class="card-header border border-bottom">
+                        <h5 class="mb-0">PO log</h5>
+                    </div>
+                    <div class="card-body table-scroll-area p-0">
+                        <div class="table-responsive-sm mb-0">
+                            <table id="logTable" class="table table-sm table-bordered table-centered table-hover mb-0 ">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>PO Generate number</th>
+                                        <th>Supplier Code</th>
+                                        <th>PlanningNo</th>
+                                        <th>CreatedBy</th>
+                                        <th>CreateDate</th>
+                                        <th>Use/Cancel </th>
+                                        <th>CancelBy</th>
+                                        <th>CancelDate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="log in poLogs">
+                                        <td>{{$index + 1}}</td>
+                                        <td>{{log.PONo}}</td>
+                                        <td>{{log.SuppCode}}</td>
+                                        <td>{{log.PlanningNo}}</td>
+                                        <td>{{log.CreateBy}}</td>
+                                        <td>{{log.CreateDate | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                                        <td>
+                                            <span ng-if="log.CancelPO === true" class="badge bg-danger-subtle text-danger d-flex align-items-center gap-1">
+                                                <i class="bi bi-x-circle-fill"></i> CANCEL
+                                            </span>
+                                            <span ng-if="!log.CancelPO || log.CancelPO === false" class="badge bg-success-subtle text-success d-flex align-items-center gap-1">
+                                                <i class="bi bi-check-circle-fill"></i> USE
+                                            </span>
+                                        </td>
+                                        <td>{{log.CancelPOBy}}</td>
+                                        <td>{{log.CancelPODate | date:'dd/MM/yyyy'}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="tab-pane fade" id="RatioPoTab" role="tabpanel">
+                <div class="card h-100 shadow-sm p-2">
+
+                    <div class="card-header border border-bottom">
+                        <!-- 10072025 -->
+                        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+
+                            <!-- 🔹 ฝั่งซ้าย: หัวเรื่อง -->
+                            <h5 class="mb-0">Ratio Fabric</h5>
+
+                            <!-- 🔹 ฝั่งขวา: ช่องกรอง + ปุ่ม -->
+                            <div class="d-flex gap-2 align-items-end flex-wrap">
+                                <div>
+                                    <input id="searchPlanning" type="text" class="form-control form-control-sm" placeholder="🔍 PlanningNo">
+                                </div>
+                                <div>
+                                    <input id="searchOrder" type="text" class="form-control form-control-sm" placeholder="🔍 OrderNo">
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <button class="btn btn-outline-primary btn-sm" ng-click="filterRatioData()">🔍 Search</button>
+                                    <button class="btn btn-secondary btn-sm" ng-click="clearRatioFilter()">🧹 Clear</button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-success btn-sm" ng-click="saveFilteredRatio()">💾 Save</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card-body table-scroll-area p-0">
+                        <div class="table-responsive-sm mb-0">
+                            <table id="RatioTable" class="table table-sm table-bordered table-centered table-hover mb-0 ">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>PlanningNo</th>
+                                        <th>OrderNo</th>
+                                        <th>MatrClass</th>
+                                        <th>MatrCode</th>
+                                        <th>Color</th>
+                                        <th>Unit</th>
+                                        <th>ReqQty</th>
+                                        <th>RatioQty</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @*POP UP*@
+    <div class="modal fade" id="missingSupplierModal" tabindex="-1" aria-labelledby="missingSupplierModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger bg-opacity-25">
+                    <h5 class="modal-title text-danger" id="missingSupplierModalLabel">🔍 รายการที่ไม่มี Supplier</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered table-striped table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>PlanningNo</th>
+                                <th>OrderNo</th>
+                                <th>MatrClass</th>
+                                <th>MatrCode</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in missingSupplierList">
+
+                                <td>{{$index + 1}}</td>
+                                <td>{{item.PlanningNo}}</td>
+                                <td>{{item.OrderNo}}</td>
+                                <td>{{item.MatrClass}}</td>
+                                <td>{{item.MatrCode}}</td>
+                            </tr>
+                            <tr ng-if="missingSupplierList.length === 0">
+                                <td colspan="6" class="text-center text-muted">- ไม่พบข้อมูล -</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="matrDetailModal" tabindex="-1" aria-labelledby="matrDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header bg-light border-bottom border-primary-subtle text-primary">
+                    <h5 class="modal-title">📦 {{selectedOrderNo}} </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-light text-center">
+                            <tr>
+                                <th>#</th>
+                                <th>MatrClass</th>
+                                <th>MatrCode</th>
+                                <th>Supplier</th>
+                                <th>SupplierName</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="mat in materialList"
+                                ng-click="setSelectedRow(mat)"
+                                ng-class="{'table-active': selectedRow === mat}">
+
+                                <td class="text-center">{{$index + 1}}</td>
+                                <td>{{mat.MatrClass}}</td>
+                                <td>{{mat.MatrCode}}</td>
+                                <td>{{mat.Supplier}}</td>
+                                <td>{{mat.SupplierName}}</td>
+
+                                <td class="text-center align-middle">
+                                    <span ng-if="isConfirmed(mat.MatrConfirm)"
+                                          class="badge bg-success-subtle text-success d-flex justify-content-center align-items-center gap-1 w-100">
+                                        <i class="bi bi-check-circle-fill"></i> CONFIRMED
+                                    </span>
+
+                                    <span ng-if="!isConfirmed(mat.MatrConfirm)"
+                                          class="badge bg-danger-subtle text-danger d-flex justify-content-center align-items-center gap-1 w-100">
+                                        <i class="bi bi-x-circle-fill"></i> NOT CONFIRMED
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="RatioModal" tabindex="-1" aria-labelledby="RatioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header bg-light border-bottom border-primary-subtle text-primary">
+                    <h5 class="modal-title">📦 {{material.OrderNo}} </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body">
+                    <form name="materialForm" ng-submit="saveMaterial()" novalidate>
+                        <div class="row g-2">
+                            <div class="col-md-3">
+                                <label class="form-label">Planning No</label>
+                                <input type="text" class="form-control" ng-model="material.PlanningNo" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Order No</label>
+                                <input type="text" class="form-control" ng-model="material.OrderNo" disabled />
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <label class="form-label">Matr Class</label>
+                                <input type="text" class="form-control" ng-model="material.MatrClass" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Matr Code</label>
+                                <input type="text" class="form-control" ng-model="material.MatrCode" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Color</label>
+                                <input type="text" class="form-control" ng-model="material.Color" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Size</label>
+                                <input type="text" class="form-control" ng-model="material.Size" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Qty Unit</label>
+                                <input type="text" class="form-control" ng-model="material.Unit" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Req Qty</label>
+                                <input type="number" class="form-control" ng-model="material.ReqQty" step="0.0001" disabled />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Ratio Qty</label>
+                                <input type="number" class="form-control" ng-model="material.RatioQty" step="0.0001" />
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-3">
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    @*POP UP*@
+
+    @* POP UP Order + Lot *@
+    <!-- ✅ Modal Pop Up -->
+    <div id="modalShowDetails" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modalShowDetailsLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">🔍 Material Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- 🧾 Section 1: Job allocate by order -->
+                    <h6 class="text-primary">📌 Job Allocate by Order</h6>
+                    <table class="table table-bordered table-sm table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>OrderNo</th>
+                                <th>MatrClass</th>
+                                <th>MatrCode</th>
+                                <th>Color</th>
+                                <th>Size</th>
+                                <th>ReqQty</th>
+                                <th>QtyUnit</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tfoot ng-if="showOrderPur && showOrderPur.length > 0">
+                            <tr>
+                                <td colspan="6" class="text-end fw-bold">Total:</td>
+                                <td class="text-end fw-bold">
+                                    {{ getTotalReqQty() | number:4 }}
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+
+
+
+                        <tbody>
+                            <tr ng-repeat="item in showOrderPur"
+                                ng-click="selectOrderRow(item)"
+                                ng-class="{'table-primary': selectedOrderReqRow === item}"
+                                style="cursor: pointer; user-select: text;">
+                                <td>{{$index + 1}}</td>
+                                <td>{{item.OrderNo}}</td>
+                                <td class="text-end">{{item.MatrClass}}</td>
+                                <td class="text-end">{{item.MatrCode}}</td>
+                                <td class="text-end">{{item.Color}}</td>
+                                <td class="text-end">{{item.Size}}</td>
+                                <td class="text-end">{{item.ReqQty | number:4}}</td>
+                                <td class="text-end">{{item.QtyUnit}}</td>
+
+
+                            </tr>
+
+                            <tr ng-if="showOrderPur.length === 0">
+                                <td colspan="8" class="text-center text-muted">No data available</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                    <!-- 📦 Section 2: Lot management -->
+                    <h6 class="text-success mt-4">📦 Lot Management (Free Qty)</h6>
+                    <table class="table table-bordered table-sm table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>LotNo</th>
+                                <th>Warehouse</th>
+                                <th>MatrClass</th>
+                                <th>MatrCode</th>
+                                <th>Color</th>
+                                <th>Size</th>
+                                <th>StkFreeQty</th>
+                                <th>QtyUnit</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="lot in showLot"
+                                ng-click="selectLotRow(lot)"
+                                ng-class="{'table-success': selectedLotRow === lot}"
+                                style="cursor: pointer; user-select: text;">
+                                <td>{{$index + 1}}</td>
+                                <td>{{lot.LotNo}}</td>
+                                <td>{{lot.Warehouse}}</td>
+                                <td>
+                                    {{lot.MatrClass}}
+                                </td>
+                                <td>{{lot.MatrCode}}</td>
+                                <td>{{lot.Color}}</td>
+                                <td>{{lot.sizx}}</td>
+                                @*<td class="text-end">{{lot.StkQty | number:4}}</td>
+                                    <td class="text-end">{{lot.StkAlcQty | number:4}}</td>*@
+                                <td class="text-end">{{lot.StkFreeQty | number:4}}</td>
+                                <td>{{lot.QtyUnit}}</td>
+                            </tr>
+                            <tr ng-if="showLot.length === 0">
+                                <td colspan="7" class="text-center text-muted">No data available</td>
+                            </tr>
+                        </tbody>
+                        <tfoot ng-if="showLot && showLot.length > 0">
+                            <tr>
+                                <td colspan="7" class="text-end fw-bold">Total:</td>
+                                <td class="text-end fw-bold">
+                                    {{ getTotalStkFreeQty() | number:4 }}
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @*Modal 29072025*@
+
+    <div class="modal fade" id="modalAddLeadTime" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow">
+
+                <!-- Header -->
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">➕ Add Lead Time</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body px-4 py-3 bg-light">
+
+                    <!-- 📝 Section: ฟอร์ม LeadTime -->
+                    <form class="row g-3 bg-white p-3 border rounded shadow-sm">
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Country</label>
+                            <input list="countryList" class="form-control" ng-model="leadTime.CountryName"
+                                   ng-change="onCountrySelected()" placeholder="พิมพ์ชื่อประเทศ...">
+
+                            <datalist id="countryList">
+                                <option ng-repeat="c in masterCountryListCombo" value="{{c.CountryName}}">
+                            </datalist>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Transit Days</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.TransitDays" readonly>
+                        </div>
+
+                        <!-- กลุ่ม Supplier -->
+                        <!-- Supplier Name -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Name</label>
+                            <input list="supplierNameList" class="form-control"
+                                   ng-model="leadTime.SupplierName"
+                                   ng-change="onSupplierNameChange()">
+                            <datalist id="supplierNameList">
+                                <option ng-repeat="item in uniqueSupplierNames" value="{{item.SupplierName}}"></option>
+                            </datalist>
+                        </div>
+
+                        <!-- Supplier Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Code</label>
+                            <input list="supplierCodeList" class="form-control"
+                                   ng-model="leadTime.SupplierCode"
+                                   ng-change="onSupplierCodeChange()">
+                            <datalist id="supplierCodeList">
+                                <option ng-repeat="item in uniqueSupplierCodes" value="{{item.SupplierCode}}"></option>
+                            </datalist>
+                        </div>
+
+                        <!-- กลุ่ม Material -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrClass</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrClass" readonly>
+                        </div>
+                        <!-- MatrCode -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrCode</label>
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="leadTime.MatrCode"
+                                   ng-change="onMatrCodeChange()"
+                                   list="matrCodeList"
+                                   placeholder="พิมพ์หรือเลือก MatrCode">
+                            <datalist id="matrCodeList">
+                                <option ng-repeat="m in filteredMatrCodes()" value="{{m.MatrCode}}">
+                                    {{m.MatrCode}}
+                                </option>
+                            </datalist>
+                        </div>
+
+                        <!-- กลุ่ม Season และ LeadTime -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Season</label>
+                            <input type="text" class="form-control" ng-model="leadTime.Season" placeholder="เช่น SS26">
+                        </div>
+                        <!-- กลุ่ม LeadTime -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">LT Fabric (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.LT_FabricDays">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Clearance (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.ClearanceDays">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">LT Ratio (วัน)</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.RatioDays" readonly>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer bg-white">
+                    <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success px-4" ng-click="saveLeadTime(@Model)">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalUpdateLeadTime" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow">
+
+                <!-- Header -->
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">✏️ Update Lead Time</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body px-4 py-3 bg-light">
+                    <form class="row g-3 bg-white p-3 border rounded shadow-sm">
+
+                        <!-- Country -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Country</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.CountryName" readonly>
+                        </div>
+
+                        <!-- Transit Days -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Transit Days</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.TransitDays" readonly>
+                        </div>
+
+                        <!-- Supplier Name -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Name</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.SupplierName" readonly>
+                        </div>
+
+                        <!-- Supplier Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Supplier Code</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.SupplierCode" readonly>
+                        </div>
+
+                        <!-- Matr Class -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrClass</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrClass" readonly>
+                        </div>
+
+                        <!-- Matr Code -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">MatrCode</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.MatrCode" readonly>
+                        </div>
+
+                        <!-- Season -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Season</label>
+                            <input type="text" class="form-control bg-secondary-subtle" ng-model="leadTime.Season" readonly>
+                        </div>
+
+                        <!-- LT Fabric Days (Editable) -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">LT Fabric (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.LT_FabricDays" style="background-color: #fff3cd;">
+                        </div>
+
+                        <!-- Clearance Days -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold">Clearance (วัน)</label>
+                            <input type="number" class="form-control" ng-model="leadTime.ClearanceDays">
+                        </div>
+
+                        <!-- Ratio Days -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-semibold">LT Ratio (วัน)</label>
+                            <input type="number" class="form-control bg-secondary-subtle" ng-model="leadTime.RatioDays" readonly>
+                        </div>
+                    </form>
+                </div>
+                <!-- Footer -->
+                <div class="modal-footer bg-white">
+                    <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-warning px-4" ng-click="UpdateLeadTime(@Model)">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- 🔽 Scroll to Bottom -->
+    <button id="btnDown" title="Scroll to Bottom">⬇</button>
+
+    <!-- 🔼 Scroll to Top -->
+    <button id="btnTop" title="Scroll to Top">⬆</button>
+
+    <div id="generateFooterBar" class="footer-fixed d-flex justify-content-between align-items-center px-4 py-2">
+        <!-- ✅ ข้อความฝั่งซ้าย -->
+        <div id="poSummaryText" class="text-muted">
+            ✅ จำนวน PO ที่จะสร้าง: <strong>0</strong> รายการ
+        </div>
+        <!-- ปุ่มฝั่งขวา -->
+        <button id="btnGeneratePO" class="btn btn-success px-4 me-5" ng-click="GeneratePO()">
+            <i class="bi bi-play-circle"></i> Generate PO
+        </button>
+    </div>
+</div>

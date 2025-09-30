@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>angular-ui-select</id>
+    <version>0.19.8</version>
+    <title>Angular UI ui-select</title>
+    <authors>angular-ui</authors>
+    <owners>angular-ui</owners>
+    <projectUrl>https://github.com/angular-ui/ui-select</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>AngularJS-native version of Select2 and Selectize</description>
+    <summary>AngularJS-native version of Select2 and Selectize</summary>
+    <releaseNotes>due to build process, version numbers in files are erroneously set to previous version.</releaseNotes>
+    <language>en-US</language>
+    <tags>angular ui select select2 selectize</tags>
+  </metadata>
+</package>
